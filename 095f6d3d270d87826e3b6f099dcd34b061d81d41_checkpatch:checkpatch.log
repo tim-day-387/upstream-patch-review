@@ -1,0 +1,86 @@
+WARNING:FILE_PATH_CHANGES: added, moved or deleted file(s), does MAINTAINERS need updating?
+#349: 
+new file mode 100644
+
+WARNING:MACRO_ARG_UNUSED: Argument 'page' is not used in function-like macro
+#2031: FILE: include/lustre_compat/linux/folio.h:219:
++#define folio_order(page)		(0)
+
+WARNING:MACRO_ARG_UNUSED: Argument 'page' is not used in function-like macro
+#2047: FILE: include/lustre_compat/linux/folio.h:387:
++#define wbe_folio_size(page)		(PAGE_SIZE)
+
+WARNING:LONG_LINE_STRING: line length of 106 exceeds 100 columns
+#2754: FILE: lnet/klnds/o2iblnd/o2iblnd.c:3178:
++		LCONSOLE_WARN("%s: RDMA device removed, LNet will use the device again when it returns\n",
+
+WARNING:LONG_LINE_STRING: line length of 189 exceeds 100 columns
+#4521: FILE: lnet/lnet/api-ni.c:3029:
++			CWARN("%s: All tunables of NIs of a net should be the same: requested peer_timeout %d, peer_credits %d, peer_buffer_credits %d, credits %d, in use %d, %d, %d, %d\n",
+
+WARNING:LONG_LINE_STRING: line length of 105 exceeds 100 columns
+#10358: FILE: lustre/lmv/lmv_obd.c:3971:
++		CERROR("%s: dir stripe "DFID" bad layout hash=%#x count=%u migrate_offset=%u: rc = %d\n",
+
+WARNING:LONG_LINE_STRING: line length of 103 exceeds 100 columns
+#15146: FILE: lustre/mdd/mdd_object.c:2005:
++		       "%s: cannot split parity mirror %u of "DFID" into a file of its own: rc = %d\n",
+
+WARNING:LONG_LINE_STRING: line length of 170 exceeds 100 columns
+#17216: FILE: lustre/mgs/mgs_handler.c:503:
++			LCONSOLE_ERROR("%s: %s target registration disabled, from %s. Use 'lctl set_param allow_register=1h' on the MGS to allow target registrations.\n",
+
+WARNING:LONG_LINE_STRING: line length of 239 exceeds 100 columns
+#18269: FILE: lustre/obdclass/obd_sysfs.c:249:
++		LCONSOLE_WARN("%s: first target registration detected: opening a one-time 24-hour registration window. Use 'lctl set_param allow_register=0' to close it early, or 'options mgs allow_register=0' to lock down permanently.\n",
+
+WARNING:LONG_LINE_STRING: line length of 151 exceeds 100 columns
+#18326: FILE: lustre/obdclass/obd_sysfs.c:306:
++	LCONSOLE_WARN("%s: %s: opening a %lu second target registration window. Use 'lctl set_param allow_register=0' on the MGS to close it early.\n",
+
+WARNING:VSPRINTF_SPECIFIER_PX: Using vsprintf specifier '%px' potentially exposes the kernel memory layout, if you don't really need the address please consider using '%p'.
+#22359: FILE: lustre/osc/osc_request.c:2098:
++		LASSERTF(brw_count == 1 ||
++			 (ergo(i == 0, poff + pg->bp_count == brw_size(pg)) &&
++			  ergo(i > 0 && i < brw_count - 1,
++			       poff == 0 && pg->bp_count == brw_size(pg)) &&
++			  ergo(i == brw_count - 1, poff == 0)),
++			 "i:%d/%d pg:%px f:%px bp_off:%llu, bp_pgoff:%d poff:%d bp_count:%u size:%zu npgs:%d\n",
++			 i, brw_count, pg, pg->bp_folio,
++			 pg->bp_off, pg->bp_pgoff, poff,
++			 pg->bp_count, brw_size(pg), brw_npgs(pg));
+
+WARNING:LONG_LINE_COMMENT: line length of 106 exceeds 100 columns
+#34283: FILE: lustre/tests/t32-lib.sh:199:
++		sed -i 's/\(.*\)policy_version\(.*\):\(.*\)\"[0-9]*\"\(.*\)/\1policy_version\2:\3"2"\4/' \
+
+WARNING:LONG_LINE: line length of 114 exceeds 100 columns
+#35429: FILE: lustre/tests/t32-lib.sh:1345:
++			sed -i 's/\(.*\)policy_version\(.*\):\(.*\)\"[0-9]*\"\(.*\)/\1policy_version\2:\3"2"\4/' \
+
+WARNING:LONG_LINE_STRING: line length of 102 exceeds 100 columns
+#35441: FILE: lustre/tests/t32-lib.sh:1357:
++						error "read ${lockedfiles[i]} should fail without key"
+
+WARNING:LONG_LINE_STRING: line length of 101 exceeds 100 columns
+#35445: FILE: lustre/tests/t32-lib.sh:1361:
++					error "touch $fscrypt_data_dir/nokey should fail without key"
+
+WARNING:TYPO_SPELLING: 'didnt' may be misspelled - perhaps 'didn't'?
+#36028: FILE: lustre/tests/t32-lib.sh:1944:
++		# mount a second time to make sure we didnt leave upgrade flag on
+ 		                                      ^^^^^
+
+WARNING:USE_NEGATIVE_ERRNO: return of an errno should typically be negative (ie: return -EINVAL)
+#36820: FILE: lustre/utils/libmount_utils_zfs.c:336:
++		return EINVAL;
+
+total: 0 errors, 17 warnings, 34521 lines checked
+
+NOTE: For some of the reported defects, checkpatch may be able to
+      mechanically convert to the typical style using --fix or --fix-inplace.
+
+Your patch has style problems, please review.
+
+NOTE: If any of the errors are false positives, please report
+      them to the maintainer, see CHECKPATCH in MAINTAINERS.
