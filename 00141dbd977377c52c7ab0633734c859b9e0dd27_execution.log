@@ -1,0 +1,61 @@
+CLI: ./pk --podman-socket unix:///run/user/1000/podman/podman.sock --shared-filesystem /tmp --tarball-input job lustre-ci --output /var/www/ci-lustre/upstream-patch-review --git-hash 00141dbd977377c52c7ab0633734c859b9e0dd27 --change-id 70890_00141dbd977377c52c7ab0633734c859b9e0dd27 --subject LU-21180 lod: add kunit lod_lproc_test
+
+Environment validated successfully
+Note: custom LLVM is not synced in tarball input mode
+Creating kernel tarball at /tmp/ktest-kernel.tar.gz...
+Creating lustre tarball at /tmp/ktest-lustre.tar.gz...
+Creating ZFS tarball at /tmp/ktest-zfs.tar.gz...
+Executing 14 jobs
+Jobs will start as soon as their dependencies are satisfied
+Using tarball input mode
+
+START ml:lustre_mainline build tests/fs/lustre/boot.ktest
+START ml-strict:lustre_mainline build tests/fs/lustre/boot-strict.ktest
+START checkpatch:checkpatch tool checkpatch
+START al2023:al2023 build tests/fs/lustre/boot.ktest
+START ml-miscvm:lustre_mainline_native build tests/fs/lustre/boot.ktest
+START u24:u24 build tests/fs/lustre/boot.ktest
+PUT /tmp/ktest-lustre.tar.gz 1s
+PUT /tmp/ktest-lustre.tar.gz 2s
+PUT /tmp/ktest-kernel.tar.gz 13s
+PUT /tmp/ktest-kernel.tar.gz 13s
+PUT /tmp/ktest-kernel.tar.gz 13s
+PUT /tmp/ktest-kernel.tar.gz 13s
+PUT /tmp/ktest-lustre.tar.gz 6s
+PUT /tmp/ktest-lustre.tar.gz 5s
+PUT /tmp/ktest-lustre.tar.gz 6s
+PUT /tmp/ktest-lustre.tar.gz 6s
+PUT /tmp/ktest-zfs.tar.gz 1s
+PUT /tmp/ktest-zfs.tar.gz 1s
+PUT /tmp/ktest-zfs.tar.gz 1s
+END checkpatch:checkpatch tool checkpatch FAIL 23s (exit code: 1)
+END u24:u24 build tests/fs/lustre/boot.ktest PASS 65s
+END al2023:al2023 build tests/fs/lustre/boot.ktest PASS 65s
+GET /tmp/ktest_ml-strict:lustre_mainline_fib2eaq9.tar 10s
+GET /tmp/ktest_ml-miscvm:lustre_mainline_native_1t0ojk_b.tar 11s
+GET /tmp/ktest_ml:lustre_mainline__yngyt94.tar 11s
+END ml-strict:lustre_mainline build tests/fs/lustre/boot-strict.ktest FAIL 178s (exit code: 1)
+END ml-miscvm:lustre_mainline_native build tests/fs/lustre/boot.ktest FAIL 180s (exit code: 1)
+END ml:lustre_mainline build tests/fs/lustre/boot.ktest FAIL 181s (exit code: 1)
+
+============================================================
+Final Results:
+  checkpatch:checkpatch: FAIL (23s) (log: /var/www/ci-lustre/upstream-patch-review/00141dbd977377c52c7ab0633734c859b9e0dd27_checkpatch:checkpatch.log)
+  u24:u24: PASS (65s) (log: /var/www/ci-lustre/upstream-patch-review/00141dbd977377c52c7ab0633734c859b9e0dd27_u24:u24.log)
+  al2023:al2023: PASS (65s) (log: /var/www/ci-lustre/upstream-patch-review/00141dbd977377c52c7ab0633734c859b9e0dd27_al2023:al2023.log)
+  ml-strict:lustre_mainline: FAIL (178s) (log: /var/www/ci-lustre/upstream-patch-review/00141dbd977377c52c7ab0633734c859b9e0dd27_ml-strict:lustre_mainline.log)
+  ml:lustre_mainline: FAIL (181s) (log: /var/www/ci-lustre/upstream-patch-review/00141dbd977377c52c7ab0633734c859b9e0dd27_ml:lustre_mainline.log)
+  ml-miscvm:lustre_mainline_native: FAIL (180s) (log: /var/www/ci-lustre/upstream-patch-review/00141dbd977377c52c7ab0633734c859b9e0dd27_ml-miscvm:lustre_mainline_native.log)
+  ml-miscvm:boot: SKIPPED (due to dependency failure)
+  ml-miscvm:llmount: SKIPPED (due to dependency failure)
+  ml-miscvm:llog-unit: SKIPPED (due to dependency failure)
+  ml-miscvm:mgs-setup: SKIPPED (due to dependency failure)
+  ml-miscvm:sanity-1: SKIPPED (due to dependency failure)
+  ml-miscvm:sanity-2: SKIPPED (due to dependency failure)
+  ml-miscvm:sanity-3: SKIPPED (due to dependency failure)
+  ml-miscvm:sanity-4: SKIPPED (due to dependency failure)
+
+Total execution time: 213s
+
+Packed 10559 logs from /var/www/ci-lustre/upstream-patch-review into /home/ktest/ktest/local-site/local_data.js
+Open /home/ktest/ktest/local-site/index.html in a browser
